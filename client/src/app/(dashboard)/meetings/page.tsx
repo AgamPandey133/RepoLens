@@ -32,9 +32,10 @@ const MeetingPage = () => {
                                         {meeting.name}
                                     </Link>
                                     {meeting.status === 'PROCESSING' && (
-                                        <Clock className='bg-yellow-500 text-white'>
+                                        <span className='inline-flex items-center gap-1 rounded-full bg-yellow-500/15 px-2 py-0.5 text-xs font-medium text-yellow-600 dark:text-yellow-400'>
+                                            <Clock className='h-3 w-3' />
                                             Processing...
-                                        </Clock>
+                                        </span>
                                     )}
                                 </div>
                             </div>

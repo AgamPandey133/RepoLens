@@ -20,11 +20,11 @@ function verifyGitHubSignature(req: NextRequest, rawBody: string): boolean {
 export async function POST(req: NextRequest) {
     try {
         const rawBody = await req.text();
-        
-        // Uncomment to enforce signature validation:
-        // if (!verifyGitHubSignature(req, rawBody)) {
-        //     return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
-        // }
+
+        // Enforce HMAC-SHA256 signature verification when GITHUB_WEBHOOK_SECRET is configured
+        if (process.env.GITHUB_WEBHOOK_SECRET && !verifyGitHubSignature(req, rawBody)) {
+            return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
+        }
 
         const event = req.headers.get("x-github-event");
         const payload = JSON.parse(rawBody);
